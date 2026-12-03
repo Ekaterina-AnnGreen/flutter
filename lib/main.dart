@@ -439,10 +439,10 @@ void main() {
   //   print("${item}");
   // }
 
-  List<int> ages = [5, 7, 30, 41, 60, 72];
-  int total = 0;
-  print("Длина списка ages: ${ages.length}");
-  print("ages[0]: ${ages[0]}");
+  // List<int> ages = [5, 7, 30, 41, 60, 72];
+  // int total = 0;
+  // print("Длина списка ages: ${ages.length}");
+  // print("ages[0]: ${ages[0]}");
 
   // for (var age in ages) {
   //   total = total + age;
@@ -460,53 +460,194 @@ void main() {
   // print("Нам всего $total лет");
   // countTotal(ages); //вызов функции
 
-  ages.forEach((age) {
-    //данная функция не будет доступна вне метода forEach, так как она является анонимной функцией
-    if (age < 60) {
-      print(age);
-    } else {
-      print("Старость не в радость");
-    }
-  });
+  // ages.forEach((age) {
+  //   //данная функция не будет доступна вне метода forEach, так как она является анонимной функцией
+  //   if (age < 60) {
+  //     print(age);
+  //   } else {
+  //     print("Старость не в радость");
+  //   }
+  // });
 
-  var elderly = ages.where((age) => age >= 60);
-  print(elderly);
+  // var elderly = ages.where((age) => age >= 60);
+  // print(elderly);
 
-  var old = ages.firstWhere(
-    (age) => age >= 60,
-  ); //возвращает первый элемент, который удовлетворяет условию
-  print(old);
+  // var old = ages.firstWhere(
+  //   (age) => age >= 60,
+  // ); //возвращает первый элемент, который удовлетворяет условию
+  // print(old);
 
-  var isEveryOld = ages.every(
-    (age) => age >= 60,
-  ); //возвращает true, если все элементы удовлетворяют условию
-  print(
-    "isEveryOld: $isEveryOld",
-  ); //возвращает true, если все элементы удовлетворяют условию
+  // var isEveryOld = ages.every(
+  //   (age) => age >= 60,
+  // ); //возвращает true, если все элементы удовлетворяют условию
+  // print(
+  //   "isEveryOld: $isEveryOld",
+  // ); //возвращает true, если все элементы удовлетворяют условию
 
-  var isAnyOld = ages.any((age) => age >= 60);
-  print(
-    "isAnyOld: $isAnyOld",
-  ); //возвращает true, если хотя бы один элемент удовлетворяет условию
+  // var isAnyOld = ages.any((age) => age >= 60);
+  // print(
+  //   "isAnyOld: $isAnyOld",
+  // ); //возвращает true, если хотя бы один элемент удовлетворяет условию
 
-  List<int> populationsMil = [100, 55, 1800, 2500];
+  // List<int> populationsMil = [100, 55, 1800, 2500];
 
-  var isEveryMegapolis = populationsMil.every((city) => city >= 1000);
-  print("Все ли мегаполисы - $isEveryMegapolis");
+  // var isEveryMegapolis = populationsMil.every(
+  //   (city) => city >= 1000,
+  // ); //если список пустой, то вернет true
+  // print("Все ли мегаполисы - $isEveryMegapolis");
+
+  // ------------------------------------------------------------ЗАНЯТИЕ 2026.11.28---------------------------------------------------------------------
+
+  // Car myCar = Car(); // не работает, если в конструкторе var3 указан required this.model
+  // Car myCar = Car(
+  //   model: "Toyota",
+  // ); // работает, так как указана обязательная переменная model
+  // print(myCar.color);
+  // myCar.drive();
+
+  // var taxi = Car();
+  // taxi.model = "Changang"; // не сработает, тк есть required
+  // var taxi = Car(model: "Hongqi");
+  // taxi.drive();
+  // taxi.model = "Changang"; //можно менять
+  // taxi.year = 2025;
+  // taxi.color = "Deep Purple";
+  // taxi.drive();
+
+  // var yourCar = Car("Orange White", "Kia", 2026); // var1 если значения заданы при создании объекта, то можно использовать такой конструктор
+
+  // var yourCar = Car(color: "Orange White", model: "Kia", year: 2026); // var2
+  // yourCar.drive();
+
+  // var superCar = SportCar(color: "White", model: "Tesla", year: 2026);
+  // superCar.drive();
+  // superCar.turboBoost();
+
+  // var tesla = Tesla();
+  // tesla.charge();
+  // tesla.drive();
+
+  // int a = 0;
+  // print("Значение переменной a: $a");
+  // a = 5;
+  // print("Значение переменной a после изменения: $a");
+
+  // var student1 = Student(
+  //   name: "Анастасия",
+  //   course: 1,
+  //   grades: [97, 63, 75, 89, 100],
+  // );
+  // student1.averageGrade();
+  // student1.characteristics();
+
+  // var student2 = Student(
+  //   name: "Александр",
+  //   course: 2,
+  //   grades: [85, 92, 78, 88, 90],
+  // );
+  // student2.averageGrade();
+  // student2.characteristics();
+
+  // var student3 = Student(name: "Elon", course: 3, grades: [90, 100, 90, 65]);
+  // student3.averageGrade();
+  // student3.characteristics();
+
+  // var student4 = Student(name: "Jason", course: 1, grades: []);
+  // student4.averageGrade();
+  // student4.characteristics();
+
+  // -------------------------------------------------------------ЗАНЯТИЕ 2026.11.29---------------------------------------------------------------------
 
   runApp(const MainApp());
 }
 
-int countTotal(List<int> ages) {
-  //будет работать как функция
-  int total = 0;
-  for (int i = 0; i < ages.length; i++) {
-    if (i == 2) continue; // пропускаем 2-й элемент массива
-    if (i == 5) break; // прерываем цикл на 5-м элементе массива
-    total += ages[i];
-  }
-  return total;
-}
+// class Car {
+//   String color;
+//   String model;
+//   int year;
+
+//   // Car(this.color, this.model, this.year);  //var1 если значения заданы при создании объекта, то можно использовать такой конструктор, при этом варианте не работали MyCar, taxi,
+
+//   // Car({this.color = "White", this.model = "Toyota", this.year = 2014}); //var2
+
+//   Car({this.color = "White", required this.model, this.year = 2014}); //var3 required - обязательный параметр, без которого объект не будет создан
+
+//   void drive() {
+//     print("Поехали на $model ($color; $year года)!");
+//   }
+// }
+
+// class SportCar extends Car {
+//   SportCar({super.color = "White", required super.model, super.year = 2024});
+
+//   void turboBoost() {
+//     print("Поехали на турбо ускорении!");
+//   }
+// }
+
+// abstract class Electric {
+//   void charge();
+// }
+
+// class Tesla implements Electric {
+//   @override
+//   void charge() {
+//     print("Tesla is charging!");
+//   }
+
+//   void drive() {
+//     print("Tesla is full self-driving!");
+//   }
+// }
+
+// class Student {
+//   String name;
+//   int course;
+//   List<int> grades;
+
+//   Student({required this.name, required this.course, required this.grades});
+
+//   double average() {
+//     int sum = 0;
+//     if (grades.isEmpty) return 0;
+//     for (var grade in grades) {
+//       sum += grade;
+//     }
+//     return sum / grades.length;
+//   }
+
+//   void averageGrade() {
+//     double average = this.average(); //можем вводить а можем сделать и как в characteristics() - сразу в switch average()
+//     print("Средний балл студента $name на $course курсе: $average");
+//   }
+
+//   void characteristics() {
+//     switch (average()) {
+//       case >= 90:
+//         print("Студент $name учится отлично!");
+//         break;
+//       case >= 75:
+//         print("Студент $name учится хорошо!");
+//         break;
+//       case >= 60:
+//         print("Студент $name учится удовлетворительно!");
+//         break;
+//       default:
+//         print("Студент $name учится неудовлетворительно!");
+//     }
+//   }
+// }
+
+// int countTotal(List<int> ages) {
+//   //будет работать как функция
+//   int total = 0;
+//   for (int i = 0; i < ages.length; i++) {
+//     if (i == 2) continue; // пропускаем 2-й элемент массива
+//     if (i == 5) break; // прерываем цикл на 5-м элементе массива
+//     total += ages[i];
+//   }
+//   return total;
+// }
 
 // var countTotal = (List<int> ages) {
 //   //будет работать как переменная

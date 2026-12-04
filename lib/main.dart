@@ -558,8 +558,118 @@ void main() {
 
   // -------------------------------------------------------------ЗАНЯТИЕ 2026.11.29---------------------------------------------------------------------
 
-  runApp(const MainApp());
+  // // Car myCar = Car(); // не работает, если в конструкторе var3 указан required this.model
+  // Car myCar = Car(
+  //   model: "Toyota",
+  // ); // работает, так как указана обязательная переменная model
+  // print(myCar.color);
+  // myCar.drive();
+
+  // // var taxi = Car();
+  // // taxi.model = "Changang"; // не сработает, тк есть required
+  // var taxi = Car(model: "Hongqi");
+  // taxi.drive();
+  // taxi.model = "Changang"; //можно менять
+  // taxi.year = 2025;
+  // taxi.color = "Deep Purple";
+  // taxi.drive();
+
+  // // var yourCar = Car("Orange White", "Kia", 2026); // var1 если значения заданы при создании объекта, то можно использовать такой конструктор
+
+  // var yourCar = Car(color: "Orange White", model: "Kia", year: 2026); // var2
+  // yourCar.drive();
+
+  // var superCar = SportCar(color: "White", model: "Tesla", year: 2026);
+  // superCar.drive();
+  // superCar.turboBoost();
+
+  // var tesla = Tesla();
+  // tesla.charge();
+  // tesla.drive();
+
+  // var student1 = Student(
+  //   name: "Анастасия",
+  //   course: 1,
+  //   grades: [97, 63, 75, 89, 100],
+  // );
+  // student1.averageGrade();
+  // student1.characteristics();
+
+  // var student2 = Student(
+  //   name: "Александр",
+  //   course: 2,
+  //   grades: [85, 92, 78, 88, 90],
+  // );
+  // student2.averageGrade();
+  // student2.characteristics();
+
+  // var student3 = Student(name: "Elon", course: 3, grades: [90, 100, 90, 65]);
+  // student3.averageGrade();
+  // student3.characteristics();
+
+  // var student4 = Student(name: "Jason", grades: []);
+  // student4.averageGrade();
+  // student4.characteristics();
+  // student4.sayHello();
+  // print("${student4.name} course: ${student4.course}");
+  // print("${student4.name} course: ${student4.course ?? 0}");
+  // student4.course = 1;
+  // print("${student4.name} course: ${student4.course}");
+  // print(
+  //   "${student4.name} is studying in ${student4.university ?? "Unknown place"}",
+  // );
+  // student4.university = "Nazarbayev University";
+  // print("${student4.name} is studying in ${student4.university}");
+  // print(student4.university!.length); // ! - оператор, который говорит компилятору, что переменная не null, и можно использовать свойства и методы этой переменной
+
+  // Student? student5;
+  // print(
+  //   "student5.name: ${student5?.name ?? "Has no name"}",
+  // ); // null-aware operator, если student5 = null, то не будет ошибки
+  // student5 = Student(name: "Zuck", grades: []);
+  // print("student5.name: ${student5?.name ?? "Has no name"}");
+  // print(student5.name);
+  // print(student5.name.length);
+
+  // String? firstname;
+  // String lastname = "Petrov";
+  // print(firstname);
+  // // print(firstname.length); // выдаст ошибку, так как переменная firstname может быть null, а у null нет свойства length
+  // print(lastname.length);
+
+  // var profile1 = Profile(username: "annana");
+  // profile1.showProfile();
+  // print(profile1.contacts());
+  // profile1.phone = "+7 777 123 4567";
+  // profile1.showProfile();
+  // print(profile1.contacts());
+
+  // var account = Account();
+  // print(account.balance);
+  // account.withdrow(1000);
+  // print(account.balance);
+  // // accont.balance = 500; // выдаст ошибку, так как переменная balance является геттером и не имеет сеттера
+  // account.deposit(500);
+  // print(account.balance);
+
+  // runApp(const MainApp());
 }
+
+// class Account {
+//   double _balance = 1000;
+
+//   double get balance =>
+// _balance; // геттер, который возвращает значение переменной _balance
+
+//   void withdrow(double sum) {
+//     if (sum <= balance)
+//       _balance -= sum; // то же самое, что balance = balance - sum
+//   }
+
+//   void deposit(double sum) {
+//     if (sum > 0) _balance += sum;
+//   }
+// }
 
 // class Car {
 //   String color;
@@ -598,14 +708,20 @@ void main() {
 //   void drive() {
 //     print("Tesla is full self-driving!");
 //   }
-// }
+// // }
 
-// class Student {
+// class Student with Greeter {
 //   String name;
-//   int course;
+//   int? course;
 //   List<int> grades;
+//   String? university;
 
-//   Student({required this.name, required this.course, required this.grades});
+//   Student({
+//     required this.name,
+//     this.course,
+//     required this.grades,
+//     this.university,
+//   });
 
 //   double average() {
 //     int sum = 0;
@@ -636,6 +752,23 @@ void main() {
 //         print("Студент $name учится неудовлетворительно!");
 //     }
 //   }
+// }
+
+// mixin Greeter {
+//   void sayHello() => print("Hello!");
+// }
+
+// class Profile {
+//   String username;
+//   String? phone;
+
+//   Profile({required this.username, this.phone});
+
+//   void showProfile() {
+//     print("user: $username, phone: ${phone ?? "No phone number"}");
+//   }
+
+//   String contacts() => "@$username: ${phone ?? "No phone number"}";
 // }
 
 // int countTotal(List<int> ages) {

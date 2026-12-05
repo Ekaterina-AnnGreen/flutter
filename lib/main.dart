@@ -821,7 +821,10 @@ class MainApp extends StatelessWidget {
     return MaterialApp(
       home: Scaffold(
         appBar: AppBar(
-          title: const Text('Forest', style: TextStyle(color: Colors.white)),
+          title: const Text(
+            'BookForum',
+            style: TextStyle(color: Colors.white, fontSize: 24),
+          ),
           leading: const Icon(Icons.arrow_back, color: Colors.white),
           backgroundColor: const Color.fromARGB(255, 76, 117, 83),
           actions: const [
@@ -831,88 +834,154 @@ class MainApp extends StatelessWidget {
             SizedBox(width: 16),
           ],
           centerTitle: true,
-          // elevation: 4.0,
         ),
-        // body: Center(
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Image.asset(
-                'assets/722-400x600-grayscale.jpg',
-                width: 300,
-                height: 300,
-                fit: BoxFit.cover,
-              ),
-              // обычный текст с настройками стиля
               Text(
-                'Hello, SmartCastle!',
+                'Пользователь',
                 style: TextStyle(
                   fontSize: 24,
                   fontFamily: 'Roboto',
                   fontStyle: FontStyle.italic,
                   fontWeight: FontWeight.w400,
-                  color: Color.fromARGB(255, 13, 60, 142),
+                  color: Color.fromARGB(255, 11, 27, 8),
+                ),
+                textAlign: TextAlign.center,
+              ),
+              Image(
+                image: NetworkImage(
+                  'https://fastly.picsum.photos/id/180/200/300.jpg?hmac=EC8Kweq0GgryGedfHPQFsFTXsZ8NgHaYU5ZnhoGkPLA',
+                ),
+                width: 300,
+                height: 300,
+                fit: BoxFit.cover,
+              ),
+              Text(
+                'Anna123',
+                style: TextStyle(
+                  fontSize: 30,
+                  fontFamily: 'Times New Roman',
+                  fontStyle: FontStyle.italic,
+                  fontWeight: FontWeight.w400,
+                  color: Color.fromARGB(255, 15, 55, 32),
                   decoration: TextDecoration.underline,
                 ),
                 textAlign: TextAlign.center,
               ),
-              //
-              // иконка из библиотеки Material Icons
-              // Icon(
-              //   Icons.home,
-              //   size: 250,
-              //   color: Color.fromARGB(255, 17, 116, 196),
-              // ),
-              //
-              // изображение из сети
-              // child: Image(
-              //   image: NetworkImage(
-              //     'https://fastly.picsum.photos/id/180/200/300.jpg?hmac=EC8Kweq0GgryGedfHPQFsFTXsZ8NgHaYU5ZnhoGkPLA',
-              //   ),
-              //   width: 300,
-              //   height: 300,
-              //   fit: BoxFit.cover,
-              // ),
-              //
-              // child: Image.network(
-              //   'https://fastly.picsum.photos/id/180/200/300.jpg?hmac=EC8Kweq0GgryGedfHPQFsFTXsZ8NgHaYU5ZnhoGkPLA',
-              //   width: 300,
-              //   height: 300,
-              //   fit: BoxFit.cover,
-              // ),
-              //
-              // скачанное изображение
-
-              //
-              //кнопки
               ElevatedButton(
-                child: Text('Сохранить'),
+                child: Text('Подписаться'),
                 // onPressed: null, // неактивная кнопка
                 onPressed: () {
-                  print("Elevated Button Pressed");
+                  print("Пользователь подписан");
                 },
               ),
-              //
+              ElevatedButton(
+                child: Text('Отправить личное сообщение'),
+                onPressed: null,
+              ),
+              Icon(Icons.visibility_off, size: 30, color: Colors.green),
               TextButton(
                 onPressed: () {
-                  print("Text Button Pressed");
+                  print("Коллекции книг");
                 },
-                child: Text("Отменить"),
+                child: Text("Коллекции пользователя"),
               ),
-
-              // виджет
-              // child: IconButton(
-              //   icon: Icon(Icons.save),
-              //   iconSize: 50,
-              //   color: Color.fromARGB(255, 38, 78, 181),
-              //   onPressed: null,
-              //   // onPressed: () {
-              //   //   print("Сохранить");
-              //   // },
-              // ),
             ],
+            // appBar: AppBar(
+            //   title: const Text('Forest', style: TextStyle(color: Colors.white)),
+            //   leading: const Icon(Icons.arrow_back, color: Colors.white),
+            //   backgroundColor: const Color.fromARGB(255, 76, 117, 83),
+            //   actions: const [
+            //     Icon(Icons.search, color: Colors.white),
+            //     SizedBox(width: 16),
+            //     Icon(Icons.more_vert, color: Colors.white),
+            //     SizedBox(width: 16),
+            //   ],
+            //   centerTitle: true,
+            //   // elevation: 4.0,
+            // ),
+            // // body: Center(
+            // body: Center(
+            //   child: Column(
+            //     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            //     children: [
+            // Image.asset(
+            //   'assets/722-400x600-grayscale.jpg',
+            //   width: 300,
+            //   height: 300,
+            //   fit: BoxFit.cover,
+            // ),
+            // // обычный текст с настройками стиля
+            // Text(
+            //   'Hello, SmartCastle!',
+            //   style: TextStyle(
+            //     fontSize: 24,
+            //     fontFamily: 'Roboto',
+            //     fontStyle: FontStyle.italic,
+            //     fontWeight: FontWeight.w400,
+            //     color: Color.fromARGB(255, 13, 60, 142),
+            //     decoration: TextDecoration.underline,
+            //   ),
+            //   textAlign: TextAlign.center,
+            // ),
+            //
+            // иконка из библиотеки Material Icons
+            // Icon(
+            //   Icons.home,
+            //   size: 250,
+            //   color: Color.fromARGB(255, 17, 116, 196),
+            // ),
+            //
+            // изображение из сети
+            // child: Image(
+            //   image: NetworkImage(
+            //     'https://fastly.picsum.photos/id/180/200/300.jpg?hmac=EC8Kweq0GgryGedfHPQFsFTXsZ8NgHaYU5ZnhoGkPLA',
+            //   ),
+            //   width: 300,
+            //   height: 300,
+            //   fit: BoxFit.cover,
+            // ),
+            //
+            // child: Image.network(
+            //   'https://fastly.picsum.photos/id/180/200/300.jpg?hmac=EC8Kweq0GgryGedfHPQFsFTXsZ8NgHaYU5ZnhoGkPLA',
+            //   width: 300,
+            //   height: 300,
+            //   fit: BoxFit.cover,
+            // ),
+            //
+            // скачанное изображение
+
+            //
+            //кнопки
+            // ElevatedButton(
+            //   child: Text('Сохранить'),
+            //   // onPressed: null, // неактивная кнопка
+            //   onPressed: () {
+            //     print("Elevated Button Pressed");
+            //   },
+            // ),
+            //
+            // TextButton(
+            //   onPressed: () {
+            //     print("Text Button Pressed");
+            //   },
+            //   child: Text("Отменить"),
           ),
+
+          // виджет
+          // child: IconButton(
+          //   icon: Icon(Icons.save),
+          //   iconSize: 50,
+          //   color: Color.fromARGB(255, 38, 78, 181),
+          //   onPressed: null,
+          //   // onPressed: () {
+          //   //   print("Сохранить");
+          //   // },
+          // ),
+          // ],
+          // ),
         ),
       ),
     );

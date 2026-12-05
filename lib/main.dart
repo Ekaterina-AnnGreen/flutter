@@ -652,7 +652,7 @@ void main() {
   // account.deposit(500);
   // print(account.balance);
 
-  // runApp(const MainApp());
+  runApp(const MainApp());
 }
 
 // class Account {
@@ -818,8 +818,103 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Forest', style: TextStyle(color: Colors.white)),
+          leading: const Icon(Icons.arrow_back, color: Colors.white),
+          backgroundColor: const Color.fromARGB(255, 76, 117, 83),
+          actions: const [
+            Icon(Icons.search, color: Colors.white),
+            SizedBox(width: 16),
+            Icon(Icons.more_vert, color: Colors.white),
+            SizedBox(width: 16),
+          ],
+          centerTitle: true,
+          // elevation: 4.0,
+        ),
+        // body: Center(
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Image.asset(
+                'assets/722-400x600-grayscale.jpg',
+                width: 300,
+                height: 300,
+                fit: BoxFit.cover,
+              ),
+              // обычный текст с настройками стиля
+              Text(
+                'Hello, SmartCastle!',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontFamily: 'Roboto',
+                  fontStyle: FontStyle.italic,
+                  fontWeight: FontWeight.w400,
+                  color: Color.fromARGB(255, 13, 60, 142),
+                  decoration: TextDecoration.underline,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              //
+              // иконка из библиотеки Material Icons
+              // Icon(
+              //   Icons.home,
+              //   size: 250,
+              //   color: Color.fromARGB(255, 17, 116, 196),
+              // ),
+              //
+              // изображение из сети
+              // child: Image(
+              //   image: NetworkImage(
+              //     'https://fastly.picsum.photos/id/180/200/300.jpg?hmac=EC8Kweq0GgryGedfHPQFsFTXsZ8NgHaYU5ZnhoGkPLA',
+              //   ),
+              //   width: 300,
+              //   height: 300,
+              //   fit: BoxFit.cover,
+              // ),
+              //
+              // child: Image.network(
+              //   'https://fastly.picsum.photos/id/180/200/300.jpg?hmac=EC8Kweq0GgryGedfHPQFsFTXsZ8NgHaYU5ZnhoGkPLA',
+              //   width: 300,
+              //   height: 300,
+              //   fit: BoxFit.cover,
+              // ),
+              //
+              // скачанное изображение
+
+              //
+              //кнопки
+              ElevatedButton(
+                child: Text('Сохранить'),
+                // onPressed: null, // неактивная кнопка
+                onPressed: () {
+                  print("Elevated Button Pressed");
+                },
+              ),
+              //
+              TextButton(
+                onPressed: () {
+                  print("Text Button Pressed");
+                },
+                child: Text("Отменить"),
+              ),
+
+              // виджет
+              // child: IconButton(
+              //   icon: Icon(Icons.save),
+              //   iconSize: 50,
+              //   color: Color.fromARGB(255, 38, 78, 181),
+              //   onPressed: null,
+              //   // onPressed: () {
+              //   //   print("Сохранить");
+              //   // },
+              // ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
